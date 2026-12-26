@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JobPilot</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#17211d;--soft:#5b6963;--line:#d8dfdb;--go:#0b6b4b;--warn:#8a4b00;--bad:#a3262a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#111715;--card:#1a221f;--ink:#e8eeeb;--soft:#9fada6;--line:#31403a;--go:#5cc79d;--warn:#e8ab5c;--bad:#f08a8d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:24px 16px 80px}h1{font-size:24px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:16px}
+header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}p{margin:4px 0 12px}.soft{color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}label{display:block;font-size:14px}label.row{display:flex;gap:8px;align-items:start}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;margin-top:3px}
+input[type=checkbox]{margin-top:4px}button{font:inherit;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:6px;padding:7px 14px;cursor:pointer}
+button.main{background:var(--go);border-color:var(--go);color:var(--card);font-weight:600}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.bar input{width:80px!important;margin:0!important}
+.item{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;justify-content:space-between;align-items:start}.item>div:first-child{min-width:0;flex:1}
+.ready{color:var(--go)}.needs-you,.blocked{color:var(--warn)}.failed,.closed,.err{color:var(--bad)}a{color:var(--go)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top;overflow-wrap:anywhere}td:first-child{width:45%}
+#msg{position:sticky;top:0;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:12px}#msg:empty{display:none}
+</style></head><body><main>
+<header><h1>JobPilot</h1><span class="soft">Finds jobs and fills the applications. It never presses Submit.</span></header>
+<div id="msg" role="status"></div>
+<section><details id="setup"><summary><h2 style="display:inline">Your details</h2> <span id="missing" class="soft"></span></summary>
+<p class="soft">Saved only on this computer. Anything left blank becomes a question for you later.</p>
+<label>Resume (PDF)<input type="file" id="resume" accept="application/pdf"></label><p id="hasresume" class="soft"></p>
+<form id="profile"></form></details></section>
+<section><h2>Jobs</h2><p id="count" class="soft"></p>
+<div class="bar"><button id="find">Refresh jobs</button><label class="row">Rehearse the top <input id="n" type="number" min="1" max="50" value="20"></label><button class="main" id="go">Start rehearsal</button><button id="stop" hidden>Stop after current jobs</button></div>
+<p class="soft" style="margin-top:10px">A rehearsal fills real forms, takes a screenshot and closes them. Nothing you enter is sent, except your city or school if a form looks it up.</p>
+<div id="steps" class="soft"></div><details><summary>See matches</summary><div id="matches"></div></details></section>
+<section><h2>Needs you</h2><div id="needs"></div></section>
+<section><h2>Results</h2><p id="tally" class="soft"></p><div id="apps"></div></section>
+</main><script src="/ui.js"></script></body></html>
