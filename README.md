@@ -1,5 +1,7 @@
 # JobPilot
 
+**[Online demo](https://jobpilot-demo-ashy.vercel.app)**: the real matching and answer rules on made-up employers. JobPilot itself runs on your own computer.
+
 A personal tool that finds jobs on company career boards and fills out the applications in Chrome. It never presses Submit.
 
 It is separate from Applirt. The board list, matching and answer rules began as copies of Applirt's and are maintained here on their own.
